@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}مدیریت رزروها{% endblock %}
+
+{% block content %}
+    <h1 style="color: #333; text-align: center;">پنل مدیریت رزروها</h1>
+    <p style="text-align: center; color: #666;">در این بخش می‌توانید درخواست‌های اجاره را تأیید یا رد کنید.</p>
+
+    <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: right;">
+            <thead>
+                <tr style="background-color: #f8f9fa; border-bottom: 2px solid #dee2e6;">
+                    <th style="padding: 10px;">کاربر</th>
+                    <th style="padding: 10px;">خودرو</th>
+                    <th style="padding: 10px;">تاریخ شروع</th>
+                    <th style="padding: 10px;">تاریخ پایان</th>
+                    <th style="padding: 10px;">مبلغ کل</th>
+                    <th style="padding: 10px;">وضعیت</th>
+                    <th style="padding: 10px;">عملیات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rental in rentals %}
+                    <tr style="border-bottom: 1px solid #dee2e6;">
+                        <td style="padding: 10px;">{{ rental.user.username }}</td>
+                        <td style="padding: 10px;">{{ rental.car.brand }} {{ rental.car.model }}</td>
+                        <td style="padding: 10px;">{{ rental.start_date }}</td>
+                        <td style="padding: 10px;">{{ rental.end_date }}</td>
+                        <td style="padding: 10px;">{{ rental.total_price }} تومان</td>
+                        <td style="padding: 10px;">
+                            <span style="padding: 5px 10px; border-radius: 15px; font-size: 12px; font-weight: bold; background-color: {% if rental.status == 'pending' %}#ffc107{% elif rental.status == 'approved' %}#28a745{% else %}#dc3545{% endif %}; color: {% if rental.status == 'pending' %}#856404{% else %}white{% endif %};">
+                                {{ rental.get_status_display }}
+                            </span>
+                        </td>
+                        <td style="padding: 10px;">
+                            {% if rental.status == 'pending' %}
+                                <a href="{% url 'approve_rental' rental.pk %}" style="background-color: #28a745; color: white; padding: 5px 10px; text-decoration: none; border-radius: 4px; font-size: 14px; margin-left: 5px;">تأیید</a>
+                                <a href="{% url 'reject_rental' rental.pk %}" style="background-color: #dc3545; color: white; padding: 5px 10px; text-decoration: none; border-radius: 4px; font-size: 14px;">رد</a>
+                            {% else %}
+                                <span style="color: #999; font-size: 14px;">انجام شده</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 20px; color: #666;">هیچ درخواست رزروی ثبت نشده است.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

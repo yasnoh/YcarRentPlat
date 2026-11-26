@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}فرم درخواست اجاره{% endblock %}
+
+{% block content %}
+    <div class="form-container" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); max-width: 500px; margin: auto;">
+        <h1 style="color: #333; text-align: center; font-size: 22px;">درخواست اجاره خودرو</h1>
+        
+        <div class="car-info" style="background: #e9ecef; padding: 10px; border-radius: 5px; margin-bottom: 20px; font-size: 14px; text-align: center;">
+            <strong>خودرو انتخابی:</strong> {{ car.brand }} {{ car.model }} <br>
+            <strong>قیمت روزانه:</strong> {{ car.daily_price }} تومان
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" style="display: block; width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; margin-top: 15px;">ثبت درخواست رزرو</button>
+        </form>
+        
+        <a href="{% url 'car_detail' car.pk %}" style="display: block; text-align: center; margin-top: 15px; color: #6c757d; text-decoration: none; font-size: 14px;">بازگشت به صفحه خودرو</a>
+    </div>
+{% endblock %}

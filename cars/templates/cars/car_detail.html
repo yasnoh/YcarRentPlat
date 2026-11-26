@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}جزئیات خودرو{% endblock %}
+
+{% block content %}
+    <div class="car-detail" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); max-width: 600px; margin: auto;">
+        <h1 style="color: #333; border-bottom: 2px solid #eee; padding-bottom: 10px;">{{ car.brand }} {{ car.model }}</h1>
+        
+        <p class="info" style="margin: 10px 0; font-size: 16px;"><strong>سال ساخت:</strong> {{ car.year }}</p>
+        <p class="info" style="margin: 10px 0; font-size: 16px;"><strong>ظرفیت:</strong> {{ car.capacity }} نفر</p>
+        <p class="info" style="margin: 10px 0; font-size: 16px;"><strong>شهر:</strong> {{ car.city.name|default:"نامشخص" }}</p>
+        <p class="info" style="margin: 10px 0; font-size: 16px;"><strong>امکانات:</strong> {{ car.features }}</p>
+        <p class="info" style="margin: 10px 0; font-size: 16px;"><strong>وضعیت:</strong> {{ car.get_status_display }}</p>
+        <p class="price" style="color: green; font-weight: bold; font-size: 18px;">قیمت روزانه: {{ car.daily_price }} تومان</p>
+
+        <a href="{% url 'create_rental' car.pk %}" style="display: inline-block; margin-top: 20px; padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px; text-align: center;">درخواست اجاره</a>
+        
+        <a href="{% url 'car_list' %}" style="display: inline-block; margin-top: 20px; padding: 10px 15px; background-color: #6c757d; color: white; text-decoration: none; border-radius: 5px; text-align: center;">بازگشت به لیست</a>
+    </div>
+{% endblock %}

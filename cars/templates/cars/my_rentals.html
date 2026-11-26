@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}رزروهای من{% endblock %}
+
+{% block content %}
+    <h1 style="color: #333; text-align: center;">رزروهای من</h1>
+    
+    {% for rental in rentals %}
+        <div class="rental-card" style="background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <h3>{{ rental.car.brand }} {{ rental.car.model }}</h3>
+            <p><strong>از تاریخ:</strong> {{ rental.start_date }} <strong>تا تاریخ:</strong> {{ rental.end_date }}</p>
+            <p><strong>مبلغ کل:</strong> {{ rental.total_price }} تومان</p>
+            
+            <p>
+                <strong>وضعیت: </strong>
+                <span style="display: inline-block; padding: 5px 10px; border-radius: 15px; font-size: 12px; font-weight: bold; background-color: {% if rental.status == 'pending' %}#ffc107{% elif rental.status == 'approved' %}#28a745{% else %}#dc3545{% endif %}; color: {% if rental.status == 'pending' %}#856404{% else %}white{% endif %};">
+                    {{ rental.get_status_display }}
+                </span>
+            </p>
+            <p style="font-size: 12px; color: #888;">تاریخ ثبت درخواست: {{ rental.created_at }}</p>
+        </div>
+    {% empty %}
+        <p style="text-align: center; color: #666; font-size: 18px; margin-top: 50px;">شما هنوز هیچ درخواست اجاره‌ای ثبت نکرده‌اید.</p>
+    {% endfor %}
+
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="{% url 'car_list' %}" style="display: inline-block; padding: 10px 15px; background-color: #6c757d; color: white; text-decoration: none; border-radius: 5px;">بازگشت به صفحه اصلی</a>
+    </div>
+{% endblock %}

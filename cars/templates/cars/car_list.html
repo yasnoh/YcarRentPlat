@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}لیست خودروها{% endblock %}
+
+{% block content %}
+    <h1>خودروهای موجود در سایت</h1>
+
+    <div class="filter-box" style="background: white; padding: 15px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center;">
+        <form method="get" action="">
+            <label for="city">فیلتر بر اساس شهر: </label>
+            <select name="city" id="city" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc; font-family: Tahoma;">
+                <option value="">همه شهرها</option>
+                {% for city in cities %}
+                    <option value="{{ city.id }}" {% if request.GET.city == city.id|stringformat:"s" %}selected{% endif %}>
+                        {{ city.name }}
+                    </option>
+                {% endfor %}
+            </select>
+            <button type="submit" style="padding: 8px 15px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-family: Tahoma;">اعمال فیلتر</button>
+        </form>
+    </div>
+    
+    {% for car in cars %}
+        <div class="car-card" style="background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <h2 style="color: #333; margin-top: 0;">{{ car.brand }} {{ car.model }}</h2>
+            <p><strong>شهر:</strong> {{ car.city.name|default:"نامشخص" }}</p>
+            <p>سال ساخت: {{ car.year }}</p>
+            <p>ظرفیت: {{ car.capacity }} نفر</p>
+            <p>امکانات: {{ car.features }}</p>
+            <p style="color: green; font-weight: bold;">قیمت روزانه: {{ car.daily_price }} تومان</p>
+            <p>وضعیت: {{ car.get_status_display }}</p>
+            <a href="{% url 'car_detail' car.pk %}" style="display: inline-block; margin-top: 10px; padding: 8px 12px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">مشاهده جزئیات</a>
+        </div>
+    {% empty %}
+        <p style="text-align:center;">هیچ خودرویی با این مشخصات یافت نشد.</p>
+    {% endfor %}
+{% endblock %}
